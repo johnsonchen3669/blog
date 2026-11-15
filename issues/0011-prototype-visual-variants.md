@@ -2,7 +2,7 @@
 title: '樣張：三款主題配對（水墨/水墨、水墨/電玩、電玩/電玩）的視覺對比'
 labels: [wayfinder:prototype]
 state: open
-assignee: null
+assignee: goose
 parent: MAP-redesign.md
 blocked_by: []
 ---
