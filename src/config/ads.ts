@@ -1,18 +1,18 @@
 // Google AdSense 手動版位設定（0007 實裝；決策脈絡見 issues/MAP-adsense.md 與 docs/adr/0001）。
-// 0004 後台建單元完成後：填入發佈商 ID 與五個 slot ID，並將 enabled 改為 true——
-// 站台即開始向 Google 請求廣告（wayfinder 終點）。
+// 0004 後台建單元完成（2026-11-28）：發佈商 ID 與五個 slot ID 已填入、enabled: true——
+// 站台開始向 Google 請求廣告（wayfinder 終點；線上驗證見 issues/0008）。
 export const ADS = {
   /** 啟用真實廣告請求；false 時版位只顯示待命框，不發任何網路請求。 */
-  enabled: false,
-  /** 發佈商 ID（ca-pub-…）。TODO(0004)：換成真的發佈商 ID。 */
+  enabled: true,
+  /** 發佈商 ID（ca-pub-…）。 */
   client: 'ca-pub-4122726849294037',
-  /** 各版位的廣告單元 slot ID。TODO(0004)：後台建單元後依對照表填入。 */
+  /** 各版位的廣告單元 slot ID（0004 對照表，2026-11-28 後台建置）。 */
   slots: {
-    articleStart: 'TODO-0004-article-start',
-    articleEnd: 'TODO-0004-article-end',
-    listInline: 'TODO-0004-list-inline',
-    railSkyTop: 'TODO-0004-rail-sky-top',
-    railSkyBottom: 'TODO-0004-rail-sky-bottom',
+    articleStart: '8878859182',
+    articleEnd: '2720644949',
+    listInline: '9283997951',
+    railSkyTop: '9094481605',
+    railSkyBottom: '8791229275',
   },
 } as const
 

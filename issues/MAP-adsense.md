@@ -33,11 +33,11 @@ blocked_by: []
 - [實作：AdSlot 元件與載入時機整合進版面](0007-implement-adslot.md)：五個版位實裝完成（commit `8a66d03`）——AdSlot/AdRail＋待命載入 client＋`src/config/ads.ts` 佔位設定；真 ID 由 0004 填入＋`enabled: true` 即開始請求；ADR 0001 附 Amendment（rail margin 定位技術備案）。
 - [隱私權政策頁的內容與揭露範圍](0005-privacy-policy-page.md)：`/privacy/` zh-TW 單頁完成——揭露範圍＝全站實際資料流（AdSense 必載三點＋giscus＋託管 log＋「不做什麼」清單）、入口頁尾；送審前最低合規就緒。
 - [ads.txt 與部署管線的整合](0006-ads-txt-deploy.md)：實際部署＝GitHub Pages（push `main` 觸發）、`vercel.json` 僅 CORS；`public/ads.txt` 已上線驗證（HTTP 200、內容逐字正確）；Google 端爬取生效需數天～數週。
+- [AdSense 後台建立廣告單元、取得版位 ID](0004-adsense-ad-units.md)：5 個多媒體廣告單元建置完成（響應式、Fill empty in-page ads 全關），slot ID 對照表入檔；`src/config/ads.ts` 填真 ID＋`enabled: true`，廣告請求開關已啟用——終點待「[上線驗證](0008-launch-verify.md)」線上確認。
 
 ## Not yet specified
 
-- 審核等待期的站台狀態：送審期間廣告空間如何呈現、未過審或審核延遲時的重試路徑 —— 等「申請 AdSense 帳號並完成網域驗證」實際走過才看得到。
-
+（目前無；審核等待期一項已隨 0001 審核通過消解。）
 
 ## Out of scope
 
