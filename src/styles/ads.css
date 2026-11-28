@@ -41,17 +41,22 @@
 
 /* sticky rail（0009/ADR 0001：in-flow 容器＋僅大螢幕 sticky；禁 fixed/浮動）。
    0008 複審：單一 600px 高單元；小螢幕 display:none＝不進視窗、不請求；
-   去左右內距讓最窄 180px 外框仍放得下 160×600；高度門檻 760px＝6rem＋600px＋框。 */
+   去左右內距讓最窄 180px 外框仍放得下 160×600；寬度門檻 1280px（1100～1279 右 margin 放不下 180px，會被裁切）、高度門檻 760px＝6rem＋600px＋框。 */
 .ad-rail {
   display: none;
 }
-@media (min-width: 1100px) and (min-height: 760px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1280px) and (min-height: 760px) and (hover: hover) and (pointer: fine) {
   .ad-rail {
     display: block;
     position: absolute;
     inset-block: 0;
     left: calc(100% + clamp(20px, 2vw, 32px));
-    width: clamp(180px, calc((100vw - var(--reading-width)) / 2 - 32px), 300px);
+    /* 右 margin 剩餘寬－間距－16px 捲軸預留（100vw 含捲軸）；1280px 起 ≥180px＝160×600 放得下不被裁。 */
+    width: clamp(
+      180px,
+      calc((100vw - var(--reading-width)) / 2 - clamp(20px, 2vw, 32px) - 16px),
+      300px
+    );
     margin: 0;
   }
   .ad-rail__inner {
