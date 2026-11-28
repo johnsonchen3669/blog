@@ -7,6 +7,7 @@
 }
 .ad-rail .ad-slot {
   margin: 0;
+  padding-inline: 0;
 }
 .ad-slot__label {
   position: absolute;
@@ -17,18 +18,19 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* 高度固定、寬度跟著版面（0008 複審）：<ins> 插入時由 ads-client 以 inline style 鎖成 stage 的高度。
+   534px 起 468×60／728×90 放得下，橫幅改 90px；其下 100px 給 320×100／300×100。 */
 .ad-slot__stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--ad-height, 90px);
+  height: var(--ad-height-narrow, 100px);
   overflow: hidden;
 }
-.ad-slot__ins {
-  display: block;
-  width: 100%;
-  height: 100%;
-  text-align: center;
+@media (min-width: 534px) {
+  .ad-slot__stage {
+    height: var(--ad-height-wide, 90px);
+  }
 }
 .ad-slot__copy {
   margin: 0;
@@ -37,18 +39,15 @@
   text-align: center;
 }
 
-/* sticky rail（0009/ADR 0001：in-flow 容器＋僅大螢幕 sticky，小螢幕回流頁內；禁 fixed/浮動）。 */
+/* sticky rail（0009/ADR 0001：in-flow 容器＋僅大螢幕 sticky；禁 fixed/浮動）。
+   0008 複審：單一 600px 高單元；小螢幕 display:none＝不進視窗、不請求；
+   去左右內距讓最窄 180px 外框仍放得下 160×600；高度門檻 760px＝6rem＋600px＋框。 */
 .ad-rail {
-  position: static;
-  width: 100%;
-  margin: 40px 0 0;
+  display: none;
 }
-.ad-rail__inner {
-  display: grid;
-  gap: 24px;
-}
-@media (min-width: 1100px) and (min-height: 600px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1100px) and (min-height: 760px) and (hover: hover) and (pointer: fine) {
   .ad-rail {
+    display: block;
     position: absolute;
     inset-block: 0;
     left: calc(100% + clamp(20px, 2vw, 32px));

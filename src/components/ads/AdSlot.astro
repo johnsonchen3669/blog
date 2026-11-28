@@ -18,7 +18,7 @@ const { placement } = Astro.props
 <div
   class="ad-slot print:hidden"
   data-ad-placement={placement}
-  style={`--ad-height: ${AD_HEIGHTS[placement]}px`}
+  style={`--ad-height-narrow: ${AD_HEIGHTS[placement].narrow}px; --ad-height-wide: ${AD_HEIGHTS[placement].wide}px`}
 >
   <span class="ad-slot__label">Sponsored Links</span>
   <div class="ad-slot__stage" data-ad-stage data-ad-unit={ADS.slots[placement]}>

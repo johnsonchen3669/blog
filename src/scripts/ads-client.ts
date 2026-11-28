@@ -1,6 +1,8 @@
 // AdSense 待命載入 client（0007 實裝）。
 // 依 0002 Resolution：捲動接近才插入 <ins>＋push({})、每單元只 push 一次、禁用 display:none 前置。
 // 0003 定案：unfilled 保留空間顯示「此版位目前沒有廣告」（防 CLS 位移）；無 AdBlock 提示（不干擾讀者）。
+// 0008 複審：不用 auto＋full-width-responsive（Google 會自行撐高版位）；<ins> 寬 100%＋inline 固定高度，
+// unfilled 改以 MutationObserver 監看 data-ad-status（官方建議），不再單次逾時判定。
 import { ADS } from '~/config/ads'
 
 declare global {
@@ -9,8 +11,6 @@ declare global {
   }
 }
 
-// 對齊 Ray 實作的 25s 未填滿判定常數。
-const UNFILLED_TIMEOUT_MS = 25_000
 const UNFILLED_COPY = '此版位目前沒有廣告'
 
 let scriptPromise: Promise<void> | null = null
@@ -34,6 +34,10 @@ function loadAdsenseScript(): Promise<void> {
 }
 
 function showFallback(stage: HTMLElement, text: string): void {
+  // AdSense 可能在祖先注入 height:auto!important；移除後 stage 回到 ads.css 的預留高度。
+  for (const el of [stage, stage.closest<HTMLElement>('.ad-slot')]) {
+    el?.style.removeProperty('height')
+  }
   const copy = document.createElement('p')
   copy.className = 'ad-slot__copy'
   copy.textContent = text
@@ -44,23 +48,22 @@ function insertAd(stage: HTMLElement): void {
   const slot = stage.dataset.adUnit
   if (!slot) return
   const ins = document.createElement('ins')
-  ins.className = 'adsbygoogle ad-slot__ins'
+  ins.className = 'adsbygoogle'
   ins.dataset.adClient = ADS.client
   ins.dataset.adSlot = slot
-  ins.dataset.adFormat = 'auto'
-  ins.dataset.fullWidthResponsive = 'true'
+  // 官方「可變寬＋固定高」修改：尺寸寫在 <ins> inline style（外部 stylesheet 定尺寸不受支援）。
+  ins.style.cssText = `display:block;width:100%;height:${stage.clientHeight}px`
   stage.replaceChildren(ins)
+  new MutationObserver((_, observer) => {
+    if (ins.dataset.adStatus !== 'unfilled') return
+    observer.disconnect()
+    showFallback(stage, UNFILLED_COPY)
+  }).observe(ins, { attributeFilter: ['data-ad-status'] })
   try {
     ;(window.adsbygoogle = window.adsbygoogle || []).push({})
   } catch {
     showFallback(stage, UNFILLED_COPY)
-    return
   }
-  window.setTimeout(() => {
-    if (ins.dataset.adStatus === 'unfilled') {
-      showFallback(stage, UNFILLED_COPY)
-    }
-  }, UNFILLED_TIMEOUT_MS)
 }
 
 function setup(): void {
