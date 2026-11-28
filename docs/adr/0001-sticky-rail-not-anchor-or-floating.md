@@ -23,5 +23,5 @@ AdSense 政策明文禁止 floating box script（自製浮動框放廣告），�
 ## Amendment（2026-11-28 實測修正）
 
 - rail 改為**單一**廣告單元：AdSense 規定同一時間只能有一個 sticky 廣告可見，原本上下兩格共用同一 sticky 容器可能同時可見。
-- 「小螢幕一律回流為普通頁內區塊」改為**小螢幕不顯示、不請求**（600px 直式單元不適合放文章中），顯示門檻提高到 ≥1100×760。
+- 「小螢幕一律回流為普通頁內區塊」改為**小螢幕不顯示、不請求**（600px 直式單元不適合放文章中），顯示門檻提高到 ≥1280×760（1100～1279px 右 margin 放不下 rail，會被裁切）。
 - 詳見 `issues/0003-prototype-ad-placements.md` 與 `issues/0009-anchor-placement-compliance.md` 的 Amendment。

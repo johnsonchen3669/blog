@@ -2,7 +2,7 @@
 title: 'AdSense 後台建立廣告單元、取得版位 ID'
 labels: [wayfinder:task]
 state: closed
-assignee: null
+assignee: johnson
 parent: MAP-adsense.md
 blocked_by: [0001-adsense-account-signup, 0003-prototype-ad-placements]
 ---

@@ -44,7 +44,7 @@ blocked_by: []
 
 ## Amendment（2026-11-28，0008 實測後修正）
 
-- 連帶定案第 1 點：rail 僅在 ≥1100×**760**、fine pointer 顯示並 sticky（600px 單元＋6rem 需要的高度）；**小螢幕不再回流頁內，改為不顯示、不請求**。單一 600px 單元（同時只能有一個 sticky 廣告可見）。
+- 連帶定案第 1 點：rail 僅在 ≥**1280×760**、fine pointer（1100～1279px 右 margin 放不下 180px 外框、會被裁切，Codex code-review 實測確認後提高） 顯示並 sticky（600px 單元＋6rem 需要的高度）；**小螢幕不再回流頁內，改為不顯示、不請求**。單一 600px 單元（同時只能有一個 sticky 廣告可見）。
 - 連帶定案第 3 點：格式不再用 `auto`＋full-width-responsive，改「可變寬＋固定高」（見 0003 Amendment）。待命懶載入不變。
 
 細節與實測數據見「[上線驗證](0008-launch-verify.md)」Progress 2026-11-28 兩條。

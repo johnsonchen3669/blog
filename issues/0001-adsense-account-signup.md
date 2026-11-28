@@ -2,7 +2,7 @@
 title: '申請 AdSense 帳號並完成網域驗證'
 labels: [wayfinder:task]
 state: closed
-assignee: null
+assignee: johnson
 parent: MAP-adsense.md
 blocked_by: []
 ---
