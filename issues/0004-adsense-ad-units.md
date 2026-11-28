@@ -30,3 +30,7 @@ blocked_by: [0001-adsense-account-signup, 0003-prototype-ad-placements]
 | 列表穿插 | `list-inline` | `9283997951` | 同上 |
 | 定位錨點 rail 上格 | `rail-sky-top` | `9094481605` | 多媒體廣告、響應式（280px 預留） |
 | 定位錨點 rail 下格 | `rail-sky-bottom` | `8791229275` | 同上 |
+
+## Amendment（2026-11-28）
+
+`rail-sky-bottom` 已自站台停用（rail 只留一個 sticky 單元，見 0003 Amendment）；後台單元保留未刪，`src/config/ads.ts` 僅留註記。

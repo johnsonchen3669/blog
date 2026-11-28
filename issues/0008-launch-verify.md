@@ -32,4 +32,6 @@ blocked_by: [0005-privacy-policy-page, 0006-ads-txt-deploy, 0007-implement-adslo
   - ✅ 五個版位都插入 `<ins>`，`data-ad-slot` 與 0004 對照表一致，`data-adsbygoogle-status="done"`、內含 iframe。
   - ⏳ 全部 `data-ad-status="unfilled"`：預期內（新單元＋headless 瀏覽器，數小時～一兩天才會有填充），曝光由使用者實機確認。
   - ❌ **CLS 預留高度失效（新發現）**：AdSense 對版位外框與 stage 注入 `height: auto !important`，並依 `data-ad-format="auto"`＋`full-width-responsive` 自行決定 `<ins>` 高度——橫幅（預留 90px）實際撐到 280px（手機 375px）、rail（預留 280px）撐到 600px、未填充時塌成 0px。0003 定案的「可變寬＋固定高」與 0007 的防 CLS 設計在真廣告下不成立；待定解法後修正。
+- 2026-11-28 21:20（+08:00）：**修正 CLS（使用者定案，Codex 獨立複審後採「方案 4」）**：移除 `auto`＋full-width-responsive，`<ins>` 寬 100%＋inline 固定高度（橫幅 100／90px，以 534px 為界；rail 600px）；rail 只留一個 sticky 單元、去左右內距、門檻 ≥1100×760、小螢幕不顯示不請求；unfilled 改 MutationObserver。本機 preview 實測 375／800／1280／1536：外框高度固定（122／112／112／112px，rail 622px）、unfilled 仍維持高度、rail 小螢幕無請求、首屏只插 1 個 `<ins>`。決策改寫見 0002／0003／0009／ADR 0001 的 Amendment。
+- 待辦：① 使用者關閉後台「最佳化行動裝置廣告大小」；② filled 廣告出現後以真實 Chrome 驗 375／800／1280／1536：外框高度不變、同時只有一個 sticky 廣告可見；③ 通過後關票並收尾地圖。
 

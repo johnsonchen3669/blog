@@ -19,3 +19,9 @@ AdSense 政策明文禁止 floating box script（自製浮動框放廣告），�
 實裝（0007）時，rail 容器以 `position: absolute` 錨定 `.post-layout` 放入右 margin（與既有 `.post-toc` 左 margin 技術對稱，見 `src/styles/main.css` `.post-toc`），`position: sticky` 用於 inner。
 本決策禁止的是 `position: fixed`、transform 浮動、覆蓋內容的浮動框腳本；margin 內絕對定位容器隨文檔捲動、永不覆蓋內容、永不固定於視窗，合規實質與「文檔流內容器」相同（0009 字面「容器在文檔流內」以本條修正為準）。
 若未來想把 rail「優化」成 fixed 或浮動覆蓋框，仍須先讀本 ADR。
+
+## Amendment（2026-11-28 實測修正）
+
+- rail 改為**單一**廣告單元：AdSense 規定同一時間只能有一個 sticky 廣告可見，原本上下兩格共用同一 sticky 容器可能同時可見。
+- 「小螢幕一律回流為普通頁內區塊」改為**小螢幕不顯示、不請求**（600px 直式單元不適合放文章中），顯示門檻提高到 ≥1100×760。
+- 詳見 `issues/0003-prototype-ad-placements.md` 與 `issues/0009-anchor-placement-compliance.md` 的 Amendment。

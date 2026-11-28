@@ -32,3 +32,7 @@ blocked_by: []
 **超題警訊**：(a) 自製浮動／sticky 覆蓋廣告違反 floating box script 政策——已衍生決策票「底部定位錨點的合規界線與去留」；(b) 載入腳本不可在 adsbygoogle.js 之前影響可見性或父容器寬度，父容器不可限高；(c) 「Fill empty in-page ads」預設開啟，未填滿版位會顯示 Google 內容建議，可於 Blocking controls 關閉；(d) 列表穿插版位須與正文明確區隔。
 
 **環境警訊（地圖外）**：`.githooks/commit-msg` 有 bug——`.git/hooks/commit-msg` 呼叫時未轉傳 `"$1"`，任何 commit message 都被拒；研究分支以 `SKIP_SIMPLE_GIT_HOOKS=1` 提交。push 另因無 git 憑證失敗（`could not read Username`）。
+
+## Amendment（2026-11-28）
+
+第 5 點的兩條路中，實作原本選 `auto`＋外層固定高，實測不成立（AdSense 會撐高版位）；已改走本點列出的官方「可變寬＋固定高」。細節與實測數據見「[上線驗證](0008-launch-verify.md)」Progress 2026-11-28 兩條。

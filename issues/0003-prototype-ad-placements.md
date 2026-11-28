@@ -50,3 +50,12 @@ blocked_by: []
 6. **定位錨點＝兩個廣告單元**（上格／下格，照 Ray 的 `railSkyTop`/`railSkyBottom`），收益報表分開看；「Fill empty in-page ads」後台一律**關閉**（見 0004）。
 
 樣張程式（`src/components/prototype/ad-placements/`）為 throwaway 主證：實裝（0007）時把變體 A fold 進真實程式碼，變體 B/C 與切換器移出 main（throwaway branch）。
+
+## Amendment（2026-11-28，0008 實測後修正）
+
+Resolution 第 2、6 點被實測推翻：`auto`＋full-width-responsive 下 AdSense 會自行撐高版位（90px→280px、rail 280px→600px），固定高預留不成立。改為：
+
+- 第 2 點：移除 `data-ad-format`／`data-full-width-responsive`，採官方「可變寬＋固定高」修改——`<ins>` 寬 100%、inline 固定高度；橫幅 <534px 螢幕＝100px、≥534px＝90px；rail＝600px（160×600／120×600）。unfilled 仍保留空間並顯示待命文案（改以 MutationObserver 監看 `data-ad-status`）。
+- 第 6 點：rail 只留**一個**單元 `railSkyTop`（AdSense 規定同時只能有一個 sticky 廣告可見）；`railSkyBottom` 停用（後台單元保留未刪）。
+
+細節與實測數據見「[上線驗證](0008-launch-verify.md)」Progress 2026-11-28 兩條。

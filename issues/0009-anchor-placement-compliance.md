@@ -41,3 +41,10 @@ blocked_by: []
 2. **禁止** `position:fixed`、`transform` 動畫浮動、覆蓋內容、可關閉浮動框——不合規，不做。
 3. 廣告載入一律走待命懶載入（0002 Resolution）：捲動接近才 `<ins>`＋`push({})`，格式 `auto`＋full-width-responsive。
 4. 版面前提於 0003 樣張驗證：若文章版面無側欄欄位，rail 改放內容區兩側留白（寬度不足時整段省略第四版位），不得擠壓正文欄寬。
+
+## Amendment（2026-11-28，0008 實測後修正）
+
+- 連帶定案第 1 點：rail 僅在 ≥1100×**760**、fine pointer 顯示並 sticky（600px 單元＋6rem 需要的高度）；**小螢幕不再回流頁內，改為不顯示、不請求**。單一 600px 單元（同時只能有一個 sticky 廣告可見）。
+- 連帶定案第 3 點：格式不再用 `auto`＋full-width-responsive，改「可變寬＋固定高」（見 0003 Amendment）。待命懶載入不變。
+
+細節與實測數據見「[上線驗證](0008-launch-verify.md)」Progress 2026-11-28 兩條。
