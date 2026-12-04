@@ -52,3 +52,7 @@ blocked_by: [0002-research-adsense-modern-integration, 0003-prototype-ad-placeme
 **四道關卡**（2026-11-15）：check 0 errors、lint 過、format 過、build ✓。
 
 **本地驗證**：`vp run dev` 開任一文章或 `/blog`——可見虛線待命框＋Sponsored Links 角標＋待命句；大螢幕（≥1100×600）文章頁右 margin 可見 sticky rail 兩格。0004 填入真 ID＋`enabled: true` 後捲動至版位即發出請求（Network 過濾 `googlesyndication`）。
+
+## Amendment（2026-12-04）
+
+本票 Resolution 描述的待命句、「此版位目前沒有廣告」、25s 逾時判定與 rail 兩格皆已被後續修正取代：見 0003 Amendment（固定高度、單一 rail、不顯示狀態文字）與 0008 Progress。
