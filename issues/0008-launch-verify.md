@@ -35,4 +35,4 @@ blocked_by: [0005-privacy-policy-page, 0006-ads-txt-deploy, 0007-implement-adslo
 - 2026-11-28 21:20（+08:00）：**修正 CLS（使用者定案，Codex 獨立複審後採「方案 4」）**：移除 `auto`＋full-width-responsive，`<ins>` 寬 100%＋inline 固定高度（橫幅 100／90px，以 534px 為界；rail 600px）；rail 只留一個 sticky 單元、去左右內距、門檻 ≥1100×760、小螢幕不顯示不請求；unfilled 改 MutationObserver。本機 preview 實測 375／800／1280／1536：外框高度固定（122／112／112／112px，rail 622px）、unfilled 仍維持高度、rail 小螢幕無請求、首屏只插 1 個 `<ins>`。決策改寫見 0002／0003／0009／ADR 0001 的 Amendment。
 - 2026-11-28 21:45（+08:00）：**Codex code-review（mattpocock/skills `code-review`，固定點 `14a3421`）**：Standards 2／Spec 2，皆中。採納：rail 在 1100～1279px 被 `overflow-x:hidden` 裁切 24～62px 仍請求（實測確認）→ 門檻提高到 ≥1280×760、寬度公式扣 16px 捲軸預留；地圖 Decisions 三行加修正註記；補 `assignee`（0001／0004＝johnson、0008＝claude）。
 - 待辦：① ~~使用者關閉後台「最佳化行動裝置廣告大小」~~ 使用者已關自動廣告，該子設定隨之不作用；② filled 廣告出現後以真實 Chrome 驗 375／800／1280／1536：外框高度不變、同時只有一個 sticky 廣告可見；③ 通過後關票並收尾地圖。
-
+- 2026-12-04：使用者回報手機與電腦都看過真廣告（重新整理後出現），但首次載入常無廣告，且狀態文字突兀 → 移除所有狀態文字（見 0003 Amendment 末條）；加 `?ads-debug` 除錯模式（console 印各版位插入尺寸、填充狀態與耗時）供查首次載入未填充的原因。本機 preview 驗證：在畫面內的未填充版位保留高度（112／622px）、無文字。
