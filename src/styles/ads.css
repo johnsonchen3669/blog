@@ -32,11 +32,12 @@
     height: var(--ad-height-wide, 90px);
   }
 }
-.ad-slot__copy {
-  margin: 0;
-  color: var(--graphite);
-  font: 400 11px/1.7 var(--mono);
-  text-align: center;
+/* 沒有廣告且已在視窗內：保留高度但不畫框線與角標，看起來就是段落間的留白。 */
+.ad-slot.is-empty {
+  border-color: transparent;
+}
+.ad-slot.is-empty .ad-slot__label {
+  visibility: hidden;
 }
 
 /* sticky rail（0009/ADR 0001：in-flow 容器＋僅大螢幕 sticky；禁 fixed/浮動）。

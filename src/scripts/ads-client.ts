@@ -1,8 +1,9 @@
 // AdSense 待命載入 client（0007 實裝）。
 // 依 0002 Resolution：捲動接近才插入 <ins>＋push({})、每單元只 push 一次、禁用 display:none 前置。
-// 0003 定案：unfilled 保留空間顯示「此版位目前沒有廣告」（防 CLS 位移）；無 AdBlock 提示（不干擾讀者）。
+// 不顯示任何狀態文字（2026-12-04 使用者定案，取代 0003 的待命句與「此版位目前沒有廣告」）；無 AdBlock 提示。
 // 0008 複審：不用 auto＋full-width-responsive（Google 會自行撐高版位）；<ins> 寬 100%＋inline 固定高度，
 // unfilled 改以 MutationObserver 監看 data-ad-status（官方建議），不再單次逾時判定。
+// 除錯：網址加 ?ads-debug，console 印各版位插入尺寸、填充狀態與耗時（自載入起算）。
 import { ADS } from '~/config/ads'
 
 declare global {
@@ -11,7 +12,12 @@ declare global {
   }
 }
 
-const UNFILLED_COPY = '此版位目前沒有廣告'
+const DEBUG = new URLSearchParams(location.search).has('ads-debug')
+
+function debug(slot: string, message: string): void {
+  if (DEBUG)
+    console.info(`[ads] ${slot} +${Math.round(performance.now())}ms ${message}`)
+}
 
 let scriptPromise: Promise<void> | null = null
 
@@ -33,15 +39,16 @@ function loadAdsenseScript(): Promise<void> {
   return scriptPromise
 }
 
-function showFallback(stage: HTMLElement, text: string): void {
+// 沒有廣告（unfilled 或腳本被攔截）：版位還在視窗下方＝整格收起（讀者看不到位移）；
+// 已在視窗內或上方＝保留空白高度、隱藏框線與角標（收起會讓正在讀的內容跳動）。
+function settleEmpty(stage: HTMLElement): void {
+  const slot = stage.closest<HTMLElement>('.ad-slot')
+  if (!slot) return
   // AdSense 可能在祖先注入 height:auto!important；移除後 stage 回到 ads.css 的預留高度。
-  for (const el of [stage, stage.closest<HTMLElement>('.ad-slot')]) {
-    el?.style.removeProperty('height')
-  }
-  const copy = document.createElement('p')
-  copy.className = 'ad-slot__copy'
-  copy.textContent = text
-  stage.replaceChildren(copy)
+  for (const el of [stage, slot]) el.style.removeProperty('height')
+  stage.replaceChildren()
+  if (slot.getBoundingClientRect().top >= window.innerHeight) slot.hidden = true
+  else slot.classList.add('is-empty')
 }
 
 function insertAd(stage: HTMLElement): void {
@@ -54,15 +61,19 @@ function insertAd(stage: HTMLElement): void {
   // 官方「可變寬＋固定高」修改：尺寸寫在 <ins> inline style（外部 stylesheet 定尺寸不受支援）。
   ins.style.cssText = `display:block;width:100%;height:${stage.clientHeight}px`
   stage.replaceChildren(ins)
+  debug(slot, `push ${ins.offsetWidth}x${ins.offsetHeight}`)
   new MutationObserver((_, observer) => {
-    if (ins.dataset.adStatus !== 'unfilled') return
+    const status = ins.dataset.adStatus
+    if (!status) return
     observer.disconnect()
-    showFallback(stage, UNFILLED_COPY)
+    debug(slot, status)
+    if (status === 'unfilled') settleEmpty(stage)
   }).observe(ins, { attributeFilter: ['data-ad-status'] })
   try {
     ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-  } catch {
-    showFallback(stage, UNFILLED_COPY)
+  } catch (error) {
+    debug(slot, `push failed: ${String(error)}`)
+    settleEmpty(stage)
   }
 }
 
@@ -78,8 +89,11 @@ function setup(): void {
         const stage = entry.target as HTMLElement
         loadAdsenseScript()
           .then(() => insertAd(stage))
-          // 腳本載入失敗（多為攔截擴充）＝誠實留白，不提示、不打擾（0003 定案）。
-          .catch(() => showFallback(stage, UNFILLED_COPY))
+          // 腳本載入失敗（多為攔截擴充）＝同沒有廣告處理，不提示、不打擾。
+          .catch(() => {
+            debug(stage.dataset.adUnit ?? '', 'adsbygoogle.js load failed')
+            settleEmpty(stage)
+          })
       }
     },
     { rootMargin: '200px 0px' }
